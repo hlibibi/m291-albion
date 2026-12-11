@@ -27,6 +27,21 @@ Une app mobile qui propose des recettes à partir des ingrédients qu'on a déj�
 | Tests utilisateurs et audit d'accessibilité | [`mon_app/Design/tests-utilisateurs.md`](mon_app/Design/tests-utilisateurs.md) |
 | Fiche d'observation e2-7 | [`mon_app/Design/fiche-observation.md`](mon_app/Design/fiche-observation.md) |
 
+## Le code (4 semaines)
+
+| Semaine | Ce qui est fait | Fichiers |
+| --- | --- | --- |
+| 1 | Structure HTML des 5 écrans + données JSON | `index.html`, `frigo.html`, `resultats.html`, `recette.html`, `favoris.html`, `data.json` (32 recettes), `ingredients.json` |
+| 2 | Saisie en tags (bouton « + », Entrée, virgules), normalisation, suggestions dès 2 lettres, filtrage et tri | `js/utils.js`, `js/frigo.js`, `js/resultats.js` |
+| 3 | Fiche détail (possédé / à acheter), favoris en localStorage, cas limites, styles du design final | `js/recette.js`, `js/favoris.js`, `style.css` |
+| 4 | Navigation clavier et focus visible, filtre par temps, hors connexion | `js/frigo.js`, `style.css`, `sw.js` |
+
+Les données sont chargées avec `fetch` + `async/await` (fonction `chargerJSON` dans `js/utils.js`), puis les cartes sont générées avec `.map()` et injectées avec `innerHTML`. Chaque écran gère 4 états : chargement, succès, vide et erreur.
+
+### Lancer l'app
+
+`fetch` ne fonctionne pas en ouvrant `index.html` directement (`file://`). Il faut un serveur local : **Live Server** dans VS Code, ou GitHub Pages.
+
 ## Autres fichiers
 
 - [`kit-ia.md`](kit-ia.md) — mon kit d'outils IA
