@@ -18,7 +18,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v10h6v-6h2v6h6V11h3z"/></svg>
         Accueil
       </a>
-      <a href="#" class="lien-nav">
+      <a href="favoris.html" class="lien-nav">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
         Favoris
       </a>
@@ -42,29 +42,14 @@
           <h1 id="titre-accueil">Cuisine avec ce que tu as déjà</h1>
           <p class="hero-intro">Entre tes ingrédients, on trouve la recette. Zéro gaspi.</p>
         </div>
-        <a href="#" class="btn-primaire">Qu'est-ce que je cuisine ?</a>
+        <a href="frigo.html" class="btn-primaire">Qu'est-ce que je cuisine ?</a>
       </div>
     </section>
 
     <section class="section-accueil" aria-labelledby="titre-recentes">
       <h2 id="titre-recentes">Dernières recherches</h2>
-      <div class="cartes-grille">
-        <article class="carte">
-          <h3 class="visually-hidden">Recherche : pâtes, poulet, tomate</h3>
-          <a href="#" class="lien-carte">
-            <span class="visually-hidden">Relancer la recherche</span>
-            <span class="tags"><span class="tag">pâtes</span><span class="tag">poulet</span><span class="tag">tomate</span></span>
-            <span class="carte-info">8 recettes · hier</span>
-          </a>
-        </article>
-        <article class="carte">
-          <h3 class="visually-hidden">Recherche : œufs, fromage, courgette</h3>
-          <a href="#" class="lien-carte">
-            <span class="visually-hidden">Relancer la recherche</span>
-            <span class="tags"><span class="tag">œufs</span><span class="tag">fromage</span><span class="tag">courgette</span></span>
-            <span class="carte-info">5 recettes · il y a 3 jours</span>
-          </a>
-        </article>
+      <div id="liste-recherches" class="cartes-grille">
+        <!-- Les dernières recherches sont injectées ici par js/app.js -->
       </div>
     </section>
     <section class="section-accueil" aria-labelledby="titre-recettes">
@@ -79,6 +64,7 @@
     <p>© 2026 — Albion · CuisineDuFrigo</p>
   </footer>
 
+  <script src="js/utils.js"></script>
   <script src="js/app.js"></script>
 
 </body>
