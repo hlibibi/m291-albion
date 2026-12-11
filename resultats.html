@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résultats — CuisineDuFrigo</title>
+  <meta name="description" content="Les recettes possibles avec tes ingrédients.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-site header-page">
+    <a href="frigo.html" class="btn-icone" id="lien-retour" aria-label="Retour à mon frigo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+    </a>
+    <p class="titre-page">Résultats</p>
+    <nav class="nav-site" aria-label="Navigation principale">
+      <a href="index.html" class="lien-nav actif">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v10h6v-6h2v6h6V11h3z"/></svg>
+        Accueil
+      </a>
+      <a href="favoris.html" class="lien-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        Favoris
+      </a>
+    </nav>
+  </header>
+
+  <main class="contenu-principal contenu-etroit">
+    <h1 id="titre-resultats" class="titre-ecran">Recettes</h1>
+
+    <div class="recap">
+      <p id="recap-ingredients"></p>
+      <a href="frigo.html" class="lien-texte">Modifier<span class="visually-hidden"> mes ingrédients</span></a>
+    </div>
+
+    <fieldset class="filtres">
+      <legend class="visually-hidden">Temps de préparation</legend>
+      <label class="filtre"><input type="radio" name="temps" value="0" checked><span>Tous</span></label>
+      <label class="filtre"><input type="radio" name="temps" value="15"><span>15 min max</span></label>
+      <label class="filtre"><input type="radio" name="temps" value="30"><span>30 min max</span></label>
+    </fieldset>
+
+    <section id="liste-resultats" class="cartes-grille" aria-labelledby="titre-resultats" aria-live="polite">
+      <!-- Les cartes sont injectées ici par js/resultats.js -->
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/resultats.js"></script>
+</body>
+</html>
