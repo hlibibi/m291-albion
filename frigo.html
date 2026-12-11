@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon frigo — CuisineDuFrigo</title>
+  <meta name="description" content="Entre les ingrédients que tu as dans ton frigo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header-site header-page">
+    <a href="index.html" class="btn-icone" aria-label="Retour à l'accueil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+    </a>
+    <p class="titre-page">Mon frigo</p>
+    <nav class="nav-site" aria-label="Navigation principale">
+      <a href="index.html" class="lien-nav actif">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v10h6v-6h2v6h6V11h3z"/></svg>
+        Accueil
+      </a>
+      <a href="favoris.html" class="lien-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.8 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        Favoris
+      </a>
+    </nav>
+  </header>
+
+  <main class="contenu-principal contenu-etroit">
+    <h1 class="titre-ecran">Qu'est-ce que tu as ?</h1>
+
+    <form id="form-ingredient" class="zone-saisie" autocomplete="off">
+      <label for="champ-ingredient" class="visually-hidden">Ajouter un ingrédient</label>
+      <div class="form-ingredient">
+        <input id="champ-ingredient" class="champ" type="text" placeholder="ex : pâtes, poulet, tomate"
+               aria-describedby="compteur" aria-controls="suggestions" aria-expanded="false" enterkeyhint="done">
+        <button type="submit" class="btn-ajout" aria-label="Ajouter l'ingrédient">+</button>
+      </div>
+      <ul id="suggestions" class="suggestions" aria-label="Suggestions" hidden></ul>
+    </form>
+
+    <p id="message-info" class="message-info" aria-live="polite"></p>
+
+    <h2 class="visually-hidden">Mes ingrédients</h2>
+    <ul id="liste-tags" class="liste-tags"></ul>
+    <p id="compteur" class="compteur" aria-live="polite"></p>
+
+    <div class="barre-action">
+      <p id="aide" class="aide">Ajoute au moins 1 ingrédient</p>
+      <button type="button" id="btn-voir" class="btn-primaire" disabled>Voir les recettes</button>
+    </div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/frigo.js"></script>
+</body>
+</html>
