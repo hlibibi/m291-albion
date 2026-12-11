@@ -324,6 +324,543 @@ a {
   }
 }
 
+/* ============================================================
+   Écrans E2 à E5 (semaines 1 à 4)
+   ============================================================ */
+
+/* En-tête des pages internes : ← retour · titre */
+.header-page {
+  display: grid;
+  grid-template-columns: var(--touch-target) 1fr var(--touch-target);
+  align-items: center;
+  text-align: center;
+  padding: var(--space-2) var(--space-3);
+}
+
+.titre-page {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.btn-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-icone svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.btn-icone:hover {
+  background-color: var(--color-tag);
+}
+
+.contenu-etroit {
+  max-width: 640px;
+}
+
+.titre-ecran {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+}
+
+button.btn-primaire {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-primaire:disabled {
+  background-color: #e4ebe6;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* E2 — Mon frigo */
+.zone-saisie {
+  position: relative;
+}
+
+.form-ingredient {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.champ {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-base);
+}
+
+.champ::placeholder {
+  color: var(--color-text-muted);
+}
+
+.btn-ajout {
+  flex: none;
+  width: 56px;
+  min-height: 56px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-ajout:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.suggestions {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+}
+
+.suggestion {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestions li:last-child .suggestion {
+  border-bottom: none;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+  background-color: var(--color-tag);
+  font-weight: 700;
+}
+
+.suggestion:focus-visible {
+  outline-offset: -3px;
+}
+
+.message-info {
+  min-height: 1.5em;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.liste-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: 0;
+}
+
+.tag-frigo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0 0 var(--space-3);
+  font-size: var(--text-base);
+}
+
+.tag-supprimer {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.tag-supprimer:hover {
+  background-color: rgba(27, 42, 32, 0.08);
+}
+
+.tag-apparait {
+  animation: apparait 0.2s ease;
+}
+
+.tag-clignote {
+  animation: clignote 0.4s ease 3;
+}
+
+@keyframes apparait {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes clignote {
+  50% {
+    background-color: var(--color-accent);
+  }
+}
+
+.compteur,
+.aide {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.barre-action {
+  position: sticky;
+  bottom: calc(var(--tabbar-height) + var(--space-3));
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+/* E3 — Résultats */
+.recap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.lien-texte {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: var(--touch-target);
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lien-texte:hover {
+  text-decoration: underline;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: none;
+}
+
+.filtre input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.filtre span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtre input:checked + span {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.filtre input:focus-visible + span {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Carte recette (accueil, résultats, favoris) */
+.carte-recette {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px;
+}
+
+.vignette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  background-color: #cfebd8;
+}
+
+.vignette svg {
+  width: 72px;
+  height: 72px;
+}
+
+.carte-recette-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.carte-recette h3 {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: var(--space-1) 12px;
+  border-radius: 12px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.badge-ok {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.badge-manque {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* États : chargement, vide, erreur */
+.etat-chargement,
+.etat-vide,
+.etat-erreur {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.etat-erreur {
+  border-color: #a3341f;
+  color: #a3341f;
+}
+
+/* E4 — Détail recette */
+.detail-visuel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background-color: #cfebd8;
+}
+
+.detail-visuel svg {
+  width: 140px;
+  height: 140px;
+}
+
+.btn-favori {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.btn-favori svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.btn-favori[aria-pressed="true"] svg {
+  fill: var(--color-primary);
+}
+
+.detail h1 {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.detail-info {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.detail h2 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.liste-ingredients {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.ingredient {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.coche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ingredient-possede .coche {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ingredient-manquant .coche {
+  border: 2px solid #b36b00;
+}
+
+.ingredient-neutre .coche {
+  background-color: var(--color-tag);
+  color: var(--color-primary);
+}
+
+.a-acheter {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background-color: #fde8c8;
+  color: #7a4500;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.ingredients-base {
+  margin-top: var(--space-2);
+  padding-left: 32px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.etapes {
+  list-style: none;
+  counter-reset: etape;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.etapes li {
+  counter-increment: etape;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.etapes li::before {
+  content: counter(etape);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-tag);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+/* Message temporaire (toast) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-height) + var(--space-3));
+  z-index: 20;
+  padding: 12px var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-hover);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+  .header-page {
+    grid-template-columns: var(--touch-target) 1fr auto;
+    gap: var(--space-3);
+    text-align: left;
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .barre-action {
+    bottom: var(--space-3);
+  }
+
+  .toast {
+    bottom: var(--space-4);
+  }
+}
+
 /* Respect de la sensibilité au mouvement */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -334,5 +871,10 @@ a {
 
   .carte:hover {
     transform: none;
+  }
+
+  .tag-apparait,
+  .tag-clignote {
+    animation: none;
   }
 }
